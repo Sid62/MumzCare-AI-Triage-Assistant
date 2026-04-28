@@ -1,0 +1,42 @@
+[
+    {
+        "input": "I want a refund for my order",
+        "expected": "refund_request"
+    },
+    {
+        "input": "My package has not arrived yet",
+        "expected": "delivery_issue"
+    },
+    {
+        "input": "The product is damaged",
+        "expected": "damaged_product"
+    },
+    {
+        "input": "I want to exchange this item",
+        "expected": "exchange_request"
+    },
+    {
+        "input": "Cancel my order immediately",
+        "expected": "order_cancellation"
+    },
+    {
+        "input": "Payment failed but money got deducted",
+        "expected": "payment_issue"
+    },
+    {
+        "input": "Can you tell me product specifications?",
+        "expected": "product_question"
+    },
+    {
+        "input": "أريد استرجاع المنتج",
+        "expected": "refund_request"
+    },
+    {
+        "input": "طلبي لم يصل بعد",
+        "expected": "delivery_issue"
+    },
+    {
+        "input": "I am very happy with this product",
+        "expected": "feedback"
+    }
+]
