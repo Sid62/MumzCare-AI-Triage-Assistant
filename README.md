@@ -1,47 +1,67 @@
 # Mumz AI Customer Support Triage Assistant
 
-AI-powered multilingual customer support triage system.
+AI-powered multilingual customer support triage system for analyzing customer support messages and generating structured triage outputs.
+
+
+## Demo Video
+
+A walkthrough of the project, architecture, live demo, and evaluation results:
+
+🔗 https://www.loom.com/share/7de0142132014e83b53dbb3f1b6e732d
+
 
 ## Features
 
-- Intent classification
-- Urgency detection
-- Sentiment analysis
-- Suggested action
-- Suggested reply
-- Escalation decision
-- Confidence scoring
+- Intent classification  
+- Urgency detection  
+- Sentiment analysis  
+- Suggested action generation  
+- Suggested reply generation  
+- Escalation decision  
+- Confidence scoring  
 
-Supports:
-- English
-- Arabic
+### Supported Languages
+
+- English  
+- Arabic  
+
+---
 
 ## Tech Stack
 
-Backend:
-:contentReference[oaicite:0]{index=0}
+### Backend
+- FastAPI
 
-Frontend:
-:contentReference[oaicite:1]{index=1}
+### Frontend
+- Streamlit
 
-LLM:
-:contentReference[oaicite:2]{index=2}
+### LLM
+- Mistral API
 
-Database:
-:contentReference[oaicite:3]{index=3}
+### Database
+- SQLite
 
-## Setup
+---
+
+## Setup Instructions
+
+Clone repository:
 
 ```bash
 git clone <repo_link>
 cd mumz_ai_triage
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Create `.env`
+Create `.env` file:
 
 ```text
-MISTRAL_API_KEY=your_key
+MISTRAL_API_KEY=your_key_here
 ```
 
 Run backend:
@@ -62,32 +82,82 @@ Run evaluator:
 python -m app.evaluator
 ```
 
+---
+
 ## Architecture
 
-User Input  
-↓  
-LLM Analysis  
-↓  
-Validation  
-↓  
-Confidence Check  
-↓  
-Escalation Decision  
-↓  
+```text
+User Input
+   ↓
+Frontend (Streamlit)
+   ↓
+Backend API (FastAPI)
+   ↓
+Mistral API
+   ↓
+Structured JSON Validation
+   ↓
+Confidence Scoring
+   ↓
+Escalation Decision
+   ↓
 Response
+```
 
-## Demo Video
+---
 
-Add Loom link here.
+
+---
+
+## Evaluation
+
+Evaluation test cases are included in:
+
+```text
+tests/test_cases.json
+```
+
+Detailed evaluation results are available in:
+
+```text
+EVALS.md
+```
+
+---
+
+## Tradeoffs
+
+Project design decisions and tradeoffs are documented in:
+
+```text
+TRADEOFFS.md
+```
+
+---
 
 ## AI Usage
 
-- ChatGPT for architecture brainstorming
-- Cursor for refactoring
-- Mistral API for classification
+Tools used during development:
+
+- ChatGPT for architecture planning and debugging
+- Cursor for code refactoring
+- Mistral API for triage classification and response generation
+
+---
 
 ## Limitations
 
-- Limited eval dataset
+- Limited evaluation dataset
 - LLM output variability
 - Requires internet connection
+- Confidence score depends on model output
+
+---
+
+## Future Improvements
+
+- Human-in-the-loop feedback system
+- Better confidence calibration
+- Analytics dashboard
+- CRM integration
+- Ticket routing automation
